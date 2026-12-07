@@ -1,11 +1,7 @@
-# -----------------------------
 # Simulation waveforms
-# -----------------------------
 *.vcd
 
-# -----------------------------
 # Compiled executables
-# -----------------------------
 *.exe
 *.out
 a.out
@@ -23,14 +19,12 @@ memsys_only_sim
 memsys_sim
 top_sim
 sa_sim
+sa_rowwrite_sim
+processor_pipeline_sim
 
-# -----------------------------
 # Logs
-# -----------------------------
 *.log
 run_log.txt
 
-# -----------------------------
 # Editor files
-# -----------------------------
 .vscode/settings.json
