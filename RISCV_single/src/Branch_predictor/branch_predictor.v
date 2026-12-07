@@ -73,7 +73,12 @@ wire [1:0] current_state = bht[ex_index];
 
 always @(posedge clk or posedge rst) begin
     if(rst) begin
-        $display("BP RESET");
+        // OLD IMPLEMENTATION: $display("BP RESET");
+        // ============================================================
+        // NEW AXI DEBUG/FIX - 2026-08-15
+        // OLD IMPLEMENTATION ABOVE KEPT FOR HISTORY
+        // ============================================================
+        // Keep the integration test output limited to its final dump.
         for(i=0; i<256; i=i+1) begin
             bht[i] <= 0;
             btb[i] <= 0;
@@ -118,15 +123,22 @@ always @(posedge clk or posedge rst) begin
          end 
     end
 end
-always @(posedge clk) begin
-    $display("----- BP -----");
-    $display("prediction        = %b", prediction);
-    $display("prediction_taken  = %b", prediction_taken);
-    $display("btb_hit           = %b", btb_hit);
-    $display("predicted_target  = %h", predicted_target);
-    $display("next_pc = %h", next_pc);
-    $display("index   = %d", index);
-    $display("bht[%0d]= %b", index, bht[index]);
-end
+// OLD IMPLEMENTATION (per-cycle branch-predictor console trace)
+// always @(posedge clk) begin
+//     $display("----- BP -----");
+//     $display("prediction        = %b", prediction);
+//     $display("prediction_taken  = %b", prediction_taken);
+//     $display("btb_hit           = %b", btb_hit);
+//     $display("predicted_target  = %h", predicted_target);
+//     $display("next_pc = %h", next_pc);
+//     $display("index   = %d", index);
+//     $display("bht[%0d]= %b", index, bht[index]);
+// end
+
+// ============================================================
+// NEW AXI DEBUG/FIX - 2026-08-15
+// OLD IMPLEMENTATION ABOVE KEPT FOR HISTORY
+// ============================================================
+// The final testbench is the single source of simulation output.
 
 endmodule

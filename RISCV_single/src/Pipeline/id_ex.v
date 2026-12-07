@@ -58,8 +58,8 @@ module id_ex (
     output reg compressed_out,
 
     // --- Systolic Array ---
-    input [1:0] SystolicOp_in,
-    output reg [1:0] SystolicOp_out
+    input [2:0] SystolicOp_in,
+    output reg [2:0] SystolicOp_out
 );
     
 always @(posedge clk or posedge rst) begin

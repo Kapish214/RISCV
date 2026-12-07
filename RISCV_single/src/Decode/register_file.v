@@ -38,43 +38,97 @@ always @(posedge clk or posedge rst) begin
     end
 end
 
+// // Debug: show only writes to x5, x6, x7
+// always @(posedge clk) begin
+//     if (RegWrite && rd != 0) begin
+//         if (rd == 5 || rd == 6 || rd == 7) begin
 
-always @(posedge clk) begin
-    if (RegWrite && rd != 0) begin
-        $display(
-            "WRITE x%0d <= %h  OLD=%h",
-            rd,
-            write_data,
-            registers[rd]
-        );
+//             $display(
+//                 "[%0t] REG WRITE: rd=x%0d write_data=%h RegWrite=%b",
+//                 $time,
+//                 rd,
+//                 write_data,
+//                 RegWrite
+//             );
 
-        #1;
+//             $display(
+//                 "       BEFORE: x5=%h x6=%h x7=%h",
+//                 registers[5],
+//                 registers[6],
+//                 registers[7]
+//             );
 
-        $display(
-            "AFTER x%0d = %h",
-            rd,
-            registers[rd]
-        );
-    end
-end
+//             #1;
 
-always @(posedge clk) begin
-    $display(
-"x1=%0d x2=%0d x3=%0d x4=%0d x5=%0d x6=%0d x7=%0d x8=%0d x9=%0d x10=%0d x11=%0d x12=%0d x13=%0d",
-        registers[1],
-        registers[2],
-        registers[3],
-        registers[4],
-        registers[5],
-        registers[6],
-        registers[7],
-        registers[8],
-        registers[9],
-        registers[10],
-        registers[11],
-        registers[12],
-        registers[13]
-    );
-end
+//             $display(
+//                 "       AFTER : x5=%h x6=%h x7=%h",
+//                 registers[5],
+//                 registers[6],
+//                 registers[7]
+//             );
+
+//         end
+//     end
+// end
+// always @(posedge clk) begin
+//     if (RegWrite && rd != 0) begin
+//         $display("[%0t] REG WRITE: rd=x%0d write_data=%h OLD=%h",
+//                  $time,rd,write_data,registers[rd]);
+
+//         #1;
+
+//         $display("[%0t] REG AFTER: x%0d=%h",
+//                  $time,rd,registers[rd]);
+//     end
+// end
+// always @(posedge clk) begin
+//     $display(
+//         "REGS: x0=%h x1=%h x2=%h x3=%h x4=%h x5=%h x6=%h x7=%h",
+//         registers[0],
+//         registers[1],
+//         registers[2],
+//         registers[3],
+//         registers[4],
+//         registers[5],
+//         registers[6],
+//         registers[7]
+//     );
+
+//     $display(
+//         "      x8=%h x9=%h x10=%h x11=%h x12=%h x13=%h x14=%h x15=%h",
+//         registers[8],
+//         registers[9],
+//         registers[10],
+//         registers[11],
+//         registers[12],
+//         registers[13],
+//         registers[14],
+//         registers[15]
+//     );
+
+//     $display(
+//         "      x16=%h x17=%h x18=%h x19=%h x20=%h x21=%h x22=%h x23=%h",
+//         registers[16],
+//         registers[17],
+//         registers[18],
+//         registers[19],
+//         registers[20],
+//         registers[21],
+//         registers[22],
+//         registers[23]
+//     );
+
+//     $display(
+//         "      x24=%h x25=%h x26=%h x27=%h x28=%h x29=%h x30=%h x31=%h",
+//         registers[24],
+//         registers[25],
+//         registers[26],
+//         registers[27],
+//         registers[28],
+//         registers[29],
+//         registers[30],
+//         registers[31]
+//     );
+// end
 
 endmodule

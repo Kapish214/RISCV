@@ -103,6 +103,10 @@ module systolic_controller(
     //==========================================
     input               SystolicStart,     // SMAT
     input               SystolicRead,      // SMRD
+    input SystolicWriteA,        // NEW: decoded SWRA opcode, drives matrixA_sram write enable
+    input SystolicWriteB,        // NEW: decoded SWRB opcode, drives matrixB_sram write enable
+    input [31:0] write_data,     // NEW: packed row value, forwarded from rs1
+    input [1:0]  write_row,      // NEW: row index, forwarded from rs2[1:0]
     
     // WARNING: Software must only provide indices 0-15. 
     // Hardware masks to [3:0] for safety, but software should not rely on this wraparound.
@@ -164,13 +168,21 @@ module systolic_controller(
     wire [127:0] matA_bulk_in;
     wire [127:0] matB_bulk_in;
 
+    wire pe_clear = (state == LOAD_MATRIX);  // NEW: zeros all PE accumulators once per SMAT operation
+
     matrixA_sram sram_A (
         .clk(clk),
+        .we(SystolicWriteA),      // NEW
+        .waddr(write_row),        // NEW
+        .wdata(write_data),       // NEW
         .bulk_data_out(matA_bulk_in)
     );
 
     matrixB_sram sram_B (
         .clk(clk),
+        .we(SystolicWriteB),      // NEW
+        .waddr(write_row),        // NEW
+        .wdata(write_data),       // NEW
         .bulk_data_out(matB_bulk_in)
     );
 
@@ -197,6 +209,7 @@ module systolic_controller(
     systolic_array syst(
         .clk(clk),
         .rst(rst),
+        .clear(pe_clear),
         .A0(A0), .A1(A1), .A2(A2), .A3(A3),
         .B0(B0), .B1(B1), .B2(B2), .B3(B3),
         .C11(C11), .C12(C12), .C13(C13), .C14(C14),
@@ -220,6 +233,9 @@ module systolic_controller(
     // Next State Logic & Busy Assignment
     //==========================================
     // Busy is completely deterministic and tied to the FSM.
+    // NOTE: SWRA/SWRB writes are combinational-enable/single-cycle and do NOT go through
+    // the IDLE->LOAD_MATRIX->COMPUTE->WRITE_RESULT FSM — they write directly to the SRAMs
+    // independent of `state`, so they can be issued any time the array isn't mid-COMPUTE.
     assign busy = (state != IDLE) || result_we;
 
     always @(*) begin
@@ -250,8 +266,8 @@ module systolic_controller(
     //==========================================
     // Datapath & Scheduler Logic
     //==========================================
+    integer i;
     always @(posedge clk or posedge rst) begin
-        integer i; 
 
         if(rst) begin
             inject_counter <= 4'd0;

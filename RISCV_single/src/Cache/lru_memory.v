@@ -20,7 +20,12 @@ assign lru_value=lru[index];
 
 always @(posedge clk or posedge rst) begin
     if(rst) begin
-        for(i=0;i<256;i++) begin
+        // Previous loop used the post-increment form.
+        // ============================================================
+        // VIVADO FIX - 2026-08-15
+        // OLD IMPLEMENTATION ABOVE KEPT FOR HISTORY
+        // ============================================================
+        for(i=0;i<256;i=i+1) begin
             lru[i]<=0;
         end 
     end

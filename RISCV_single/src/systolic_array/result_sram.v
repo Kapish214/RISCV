@@ -22,7 +22,12 @@ module result_sram(
     // Bulk parallel write from the Systolic Array
     always @(posedge clk or posedge rst) begin
         if(rst) begin
-            for(i=0;i<16;i++) begin
+            // Previous loop used the post-increment form.
+            // ============================================================
+            // VIVADO FIX - 2026-08-15
+            // OLD IMPLEMENTATION ABOVE KEPT FOR HISTORY
+            // ============================================================
+            for(i=0;i<16;i=i+1) begin
                 mem[i] <=0;
             end
         end

@@ -18,9 +18,9 @@ module mem_wb(
     input stall, // BUG FIX: Restored the stall port
 
     // --- Systolic Array ---
-    input [1:0] SystolicOp_in,
+    input [2:0] SystolicOp_in,
     input [31:0] rs1_in,      // UPDATED: Now 32-bit to hold resolved data
-    output reg [1:0] SystolicOp_out,
+    output reg [2:0] SystolicOp_out,
     output reg [31:0] rs1_out // UPDATED: Now 32-bit to hold resolved data
 );
 
@@ -33,7 +33,7 @@ always @(posedge clk or posedge rst) begin
         MemToReg_out <= 0;
         Jump_out <= 0;
         pc_plus_4_out <= 0;
-        SystolicOp_out <= 2'b00;
+        SystolicOp_out <= 3'b000;
         rs1_out <= 32'd0;    // UPDATED: Reset to 32-bit zero
     end
     else if(stall) begin
